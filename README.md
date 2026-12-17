@@ -2,21 +2,15 @@
 
 Dashboard de gestão de restaurantes, cardápios digitais, pedidos, mensagens WhatsApp e mídia.
 
-## O que foi consertado
+## Implementação
 
-### Bugs críticos
-- **Estado nunca atualizava** depois do primeiro load (`dbLoaded` travava o `carregarEstadoSupabase`). Agora sempre recarrega do Supabase após insert/update/delete.
-- **IDs tratados como número** (`parseInt`) quebravam com UUID do Supabase. Agora tudo usa comparação por string.
-- **Modal quebrado** — HTML aninhado (`<div class="modal open">` dentro de `#modal`). Padronizado: só o `.panel` vai no `#modal` + classe `.open`.
-- **Migração localStorage → Supabase** rodava em loop e criava duplicatas. Agora tem flag `rinear_migrated_v1`.
-
-### Melhorias
-- Filtros de comparação de ID consistentes em todos os módulos.
-- Leads calculados a partir de restaurantes com status `lead`.
-- QR Code gerado em canvas (mais estável).
-- `dbSelect` com operadores tipados (`.eq`, `.neq`, etc.).
-- Toasts e tratamento de erro em todas as mutações.
-- Navegação unificada (sem placeholders “em breve”).
+- Operações de cadastro, edição e exclusão recarregam os dados do Supabase.
+- IDs UUID são comparados como strings nos módulos do painel.
+- A migração do armazenamento local é executada uma vez, usando `rinear_migrated_v1` para evitar duplicatas.
+- Modais usam um contêiner comum e um painel interno.
+- O módulo de restaurantes separa leads pelo status `lead`.
+- Consultas usam operadores do Supabase, como `.eq` e `.neq`.
+- QR Codes são desenhados em canvas; as operações têm mensagens de retorno e tratamento de erros.
 
 ## Como usar
 
